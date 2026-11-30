@@ -110,7 +110,7 @@ def home():
     body=f'''<div class="intro" aria-hidden="true">{planks}<img class="ie" src="brand/logo-stacked-light.svg" alt=""></div>
 <section class="hero"><div class="hph"><picture><source media="(max-width:860px)" srcset="img/hero-m-rustic.webp"><img src="img/hero-vaulted.webp" alt="Bright vaulted living room with a wide-plank floor running to tall windows" width="2000" height="1500" fetchpriority="high"></picture></div>
 <div class="hshade"></div><div class="hplanks" aria-hidden="true">{planks}</div><div class="bigword" aria-hidden="true">Floors</div>
-<div class="wrap hin"><div class="eyebrow">Flooring &amp; tile · Saint Johns &amp; Jacksonville</div>
+<div class="wrap hin"><div class="eyebrow">Flooring &amp; tile · Saint Johns, FL</div>
 <h1 class="split">Floors laid with real <em>talent.</em></h1>
 <p class="lead">Hardwood, luxury vinyl plank, laminate and tile, plus stairs, backsplashes and showers. Installed by Vitor Bianchi and his crew, with careful prep, a tight fit and a clean house at the end of each day.</p>
 <div class="ctas">{btn_call('xl')}{btn_est('ghost xl','Get a free estimate')}</div>{trust()}</div></section>
@@ -128,10 +128,6 @@ def home():
 <div class="stat"><span class="n" data-count="99">99</span><span class="l">Google reviews</span><small>And counting</small></div>
 <div class="stat"><span class="n" data-count="21">21</span><span class="l">Reviews mention cleanliness</span><small>Google review topic</small></div>
 <div class="stat"><span class="n" data-count="4">4</span><span class="l">Nextdoor Neighborhood Favorite</span><small>2021, 2023, 2024 &amp; 2025, as published</small></div></div></div></section>
-<section class="sec"><div class="wrap"><div class="eyebrow">Why homeowners pick them</div><h2 class="split">Local craft that beats the <em>big box.</em></h2>
-<div class="why"><div class="wcard rv"><span class="wn">01 · PREP</span><h3>Done the correct way</h3><p>“Floor prep is key and they really work hard to make sure the floor is perfect.” Reviewers keep coming back to the prep and the details.</p></div>
-<div class="wcard rv" data-d="1"><span class="wn">02 · TALK</span><h3>Kept in the loop</h3><p>Quick replies, honest advice and no pressure. One reviewer had “no unexpected costs” and was kept informed every step of the way.</p></div>
-<div class="wcard rv" data-d="2"><span class="wn">03 · CLEAN</span><h3>Live in your home</h3><p>Crews clean up after each day, so whole-house jobs don’t mean living in chaos. Cleanliness comes up in 21 of their Google reviews.</p></div></div></div></section>
 <section class="sec linen"><div class="wrap"><div class="rvhead"><div><div class="eyebrow">Reviews</div><h2 class="split">In their <em>own</em> words.</h2></div><a class="btn dk" href="reviews.html">Read all reviews {ICON["arrow"]}</a></div>
 <div class="car" aria-roledescription="carousel" aria-label="Customer reviews"><div style="overflow:hidden;border-radius:26px"><div class="ctrack">{slides}</div></div>
 <div class="cnav"><button class="prev" aria-label="Previous review">←</button><button class="next" aria-label="Next review">→</button><div class="dots">{dots}</div></div></div></div></section>
@@ -191,6 +187,11 @@ def radar(dark=True):
     rings=''.join(f'<span class="ring" style="--i:{i}%"></span>' for i in (6,18,30,42))
     pls=''.join(f'<span class="pl{" home" if h else ""}" style="left:{x}%;top:{y}%">{E(n)}</span>' for n,x,y,h in AREAS)
     return f'<div><div class="radar" aria-hidden="true">{rings}<span class="sweep"></span><span class="ctr"></span>{pls}</div><p class="rnote">Stylized graphic, not to scale</p></div>'
+WHY='''<section class="sec linen"><div class="wrap"><div class="eyebrow">Why homeowners pick them</div><h2 class="split">Local craft that beats the <em>big box.</em></h2>
+<div class="why"><div class="wcard rv"><span class="wn">01 · PREP</span><h3>Done the correct way</h3><p>“Floor prep is key and they really work hard to make sure the floor is perfect.” Reviewers keep coming back to the prep and the details.</p></div>
+<div class="wcard rv" data-d="1"><span class="wn">02 · TALK</span><h3>Kept in the loop</h3><p>Quick replies, honest advice and no pressure. One reviewer had “no unexpected costs” and was kept informed every step of the way.</p></div>
+<div class="wcard rv" data-d="2"><span class="wn">03 · CLEAN</span><h3>Live in your home</h3><p>Crews clean up after each day, so whole-house jobs don’t mean living in chaos. Cleanliness comes up in 21 of their Google reviews.</p></div></div></div></section>
+'''
 def about():
     ld=[schema_biz(),crumbs_ld('About','about.html'),{"@context":"https://schema.org","@type":"AboutPage","name":f"About {NAME}","url":BASE+"about.html"}]
     body=phero('About','Vitor, his crew and a love of the <em>craft.</em>','Talent Wood Floors is a small, hands-on flooring company. The owner is on the job, and the crew treats your home like their own.','stair-hall-blue-walls','Staircase and hallway with dark wood-look floors and blue walls','About')
@@ -202,7 +203,7 @@ def about():
 <div class="facts"><div class="fact"><div><b>Owner on every job</b>Vitor Bianchi, owner and company president<br><a class="chip" href="{WAYBACK}" rel="noopener" target="_blank">From their original site</a> <a class="chip" href="{SUNBIZ_PAGE}" rel="noopener" target="_blank">Florida Sunbiz record</a></div></div>
 <div class="fact"><div><b>12+ years installing floors</b>As stated on their original website (©2019)<br><span class="chip">From their site</span></div></div>
 <div class="fact"><div><b>Se habla español</b>Spanish spoken, as listed on Angi<br><span class="chip warn">As published, please confirm</span></div></div></div></div></div></section>
-<section class="sec dark"><div class="wrap"><div class="eyebrow">How they work</div><h2 class="split">Planning to <em>“Customer Happy.”</em></h2><div class="tl"><div class="rail" aria-hidden="true"><i></i></div>{''.join(f'<div class="step"><span class="dot">{i+1}</span><h3>{E(t)}</h3><p>{E(d)}</p></div>' for i,(t,d) in enumerate(PROCESS))}</div></div></section>
+'''+WHY+f'''<section class="sec dark"><div class="wrap"><div class="eyebrow">How they work</div><h2 class="split">Planning to <em>“Customer Happy.”</em></h2><div class="tl"><div class="rail" aria-hidden="true"><i></i></div>{''.join(f'<div class="step"><span class="dot">{i+1}</span><h3>{E(t)}</h3><p>{E(d)}</p></div>' for i,(t,d) in enumerate(PROCESS))}</div></div></section>
 <section class="sec dark" style="background:var(--ink)"><div class="wrap radar-wrap"><div><div class="eyebrow">Where they work</div><h2 class="split">Based in Saint Johns, working across <em>NE Florida.</em></h2>
 <p class="lead mut">Talent Wood Floors comes to you. The business is registered in Saint Johns, and their published reviews come from homeowners in Jacksonville, St. Augustine and Ponte Vedra.</p>
 <div class="cchips">{''.join(f'<span class="chip">{c}</span>' for c in COUNTIES)}</div><p class="mut" style="font-size:15px">Not sure if you’re in range? Call <a href="{TEL}">{PHONE}</a>.</p></div>{radar()}</div></section>
