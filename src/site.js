@@ -78,12 +78,12 @@ $$('.filters').forEach(fl=>{const gal=document.getElementById(fl.dataset.for);$$
 const lb=$('.tlb');
 if(lb){const im=$('img',lb),cap=$('p',lb);let list=[],idx=0,last=null;
   const show=n=>{idx=(n+list.length)%list.length;const g=list[idx];im.src=g.dataset.full;im.alt=$('img',g).alt;cap.textContent=$('img',g).alt};
-  const open=g=>{const cont=g.closest('.gal');list=$$('.gi',cont).filter(x=>!x.hidden);last=g;show(list.indexOf(g));lb.classList.add('open');lb.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';$('.tx',lb).focus()};
+  const open=g=>{const cont=g.closest('.gal');list=$$('.gi',cont).filter(x=>!x.hidden);last=g;show(list.indexOf(g));lb.classList.add('open');lb.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';requestAnimationFrame(()=>requestAnimationFrame(()=>$('.tx',lb).focus()))};
   const close=()=>{lb.classList.remove('open');lb.setAttribute('aria-hidden','true');document.body.style.overflow='';im.removeAttribute('src');last&&last.focus()};
   $$('.gal .gi').forEach(g=>g.addEventListener('click',()=>open(g)));
   $('.tx',lb).addEventListener('click',close);$('.tp',lb).addEventListener('click',()=>show(idx-1));$('.tn',lb).addEventListener('click',()=>show(idx+1));
   lb.addEventListener('click',e=>{if(e.target===lb)close()});
-  lb.addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(idx-1);if(e.key==='ArrowRight')show(idx+1);
+  document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(idx-1);if(e.key==='ArrowRight')show(idx+1);
     if(e.key==='Tab'){const f=$$('button',lb);const a=f.indexOf(document.activeElement);if(e.shiftKey&&a<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&a===f.length-1){e.preventDefault();f[0].focus()}}});
   let sx=null;lb.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});lb.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)show(idx+(dx<0?1:-1));sx=null});
 }
